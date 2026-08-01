@@ -21,7 +21,7 @@ project(":api").tasks.matching { it.name == "generateAtlasConstants" }.configure
     mustRunAfter(":exporter:runClient")
 }
 
-val release by tasks.registering {
+tasks.register("release") {
     group = "atlas dump"
     description = "Runs the complete pipeline and publishes the API Maven artifact."
     dependsOn("pipeline", ":api:publish")

@@ -4,6 +4,7 @@ plugins {
 }
 
 val adventureVersion = "4.26.1"
+val javaVersion = providers.gradleProperty("java_version").map(String::toInt).getOrElse(21)
 val generatedAtlasSources = layout.buildDirectory.dir("generated/sources/atlas-keys/java/main")
 val atlasDataDirectory = rootProject.layout.projectDirectory.dir("data")
 val generator = sourceSets.create("generator")
@@ -18,8 +19,12 @@ base {
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
     withSourcesJar()
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release = 21
 }
 
 dependencies {

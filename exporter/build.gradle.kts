@@ -5,22 +5,19 @@ plugins {
 val minecraftVersion = providers.gradleProperty("minecraft_version")
 val loaderVersion = providers.gradleProperty("loader_version")
 val fabricApiVersion = providers.gradleProperty("fabric_api_version")
+val javaVersion = providers.gradleProperty("java_version").map(String::toInt).getOrElse(21)
 
 base {
     archivesName = "atlas-dump-exporter"
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
     withSourcesJar()
 }
 
-loom {
-    runs {
-        named("client") {
-            vmArg("-Datlas.dump.dataDir=${rootProject.file("data").absolutePath}")
-        }
-    }
+tasks.named<JavaExec>("runClient") {
+    systemProperty("atlas.dump.dataDir", rootProject.file("data").absolutePath)
 }
 
 dependencies {
@@ -43,7 +40,8 @@ tasks.processResources {
     val properties = mapOf(
         "version" to project.version,
         "minecraft_version" to minecraftVersion.get(),
-        "loader_version" to loaderVersion.get()
+        "loader_version" to loaderVersion.get(),
+        "java_version" to javaVersion
     )
     inputs.properties(properties)
     filesMatching("fabric.mod.json") {
@@ -52,5 +50,5 @@ tasks.processResources {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release = 21
+    options.release = javaVersion
 }
