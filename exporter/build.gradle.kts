@@ -5,7 +5,7 @@ plugins {
 val minecraftVersion = providers.gradleProperty("minecraft_version")
 val loaderVersion = providers.gradleProperty("loader_version")
 val fabricApiVersion = providers.gradleProperty("fabric_api_version")
-val javaVersion = providers.gradleProperty("java_version").map(String::toInt).getOrElse(21)
+val javaVersion = 25
 
 base {
     archivesName = "atlas-dump-exporter"

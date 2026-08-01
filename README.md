@@ -36,7 +36,7 @@ The complete pipeline task starts the one-shot client, exports every atlas, shut
 .\gradlew.bat pipeline
 ```
 
-Version properties such as `minecraft_version`, `loader_version`, `fabric_api_version`, `loom_version`, and `java_version` can be supplied with Gradle's `-P` option. Minecraft 1.x uses the remapped Loom plugin, while Minecraft 26.1 and newer use the non-obfuscated plugin.
+The build always runs on Java 25. Version properties such as `minecraft_version`, `loader_version`, `fabric_api_version`, and `loom_version` can be supplied with Gradle's `-P` option. Minecraft 1.x uses the remapped Loom plugin, while Minecraft 26.1 and newer use the non-obfuscated plugin. The published API remains compatible with Java 21.
 
 The task fails if no atlas is generated, an export fails, or the generated Java code does not compile.
 

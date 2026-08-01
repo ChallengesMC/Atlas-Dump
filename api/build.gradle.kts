@@ -4,7 +4,7 @@ plugins {
 }
 
 val adventureVersion = "4.26.1"
-val javaVersion = providers.gradleProperty("java_version").map(String::toInt).getOrElse(21)
+val javaVersion = 25
 val generatedAtlasSources = layout.buildDirectory.dir("generated/sources/atlas-keys/java/main")
 val atlasDataDirectory = rootProject.layout.projectDirectory.dir("data")
 val generator = sourceSets.create("generator")
